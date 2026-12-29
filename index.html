@@ -68,7 +68,8 @@ main{display:none;grid-template-columns:minmax(0,1fr) clamp(520px,47vw,700px);ga
 .file:hover{background:rgba(140,200,255,.12);border-color:var(--ice)}
 .file svg{flex:none;width:24px;height:24px;stroke:var(--ice);fill:none;stroke-width:1.7}
 .file span{flex:1}.file u{color:var(--ice);text-underline-offset:4px;white-space:nowrap;font-size:15px}
-table{width:100%;border-collapse:collapse}
+table{width:100%;border-collapse:collapse}td.n{white-space:nowrap}td small{display:block;font-size:14px;line-height:1.35;color:var(--mute);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.dash{display:inline-block;width:30px;border-top:2px dashed #ffb39e;vertical-align:middle;margin-right:7px}.solid{border-top:3px solid var(--ice)}
 th{font-weight:400;font-size:14px;color:var(--mute);text-align:left;padding:0 8px 8px}
 td{height:60px;padding:6px 8px;border-top:1px solid var(--line)}
 tbody tr{transition:background .2s}tbody tr:hover{background:rgba(140,200,255,.09)}
@@ -121,13 +122,15 @@ select:hover,input.cash:enabled:hover{border-color:var(--ice)}select:focus-visib
 .step .n{text-align:right}
 
 /* 邮件弹窗、提示条 */
-dialog{width:min(620px,calc(100vw - 32px));padding:0;border:0;border-radius:16px;background:#fff;color:#16203a;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+dialog{width:min(660px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#16203a;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 dialog[open]{animation:pop .35s both}
 dialog::backdrop{background:rgba(3,7,20,.66);backdrop-filter:blur(4px)}
 .mhead{display:flex;justify-content:space-between;gap:16px;padding:20px 24px 16px;border-bottom:1px solid #dfe5f0}
 .mhead h2{font-size:20px}.mhead p{font-size:14px;color:#5a6785;margin-top:4px}
 .mhead button{flex:none;width:44px;font-size:26px;line-height:1;color:#5a6785;border-radius:10px;align-self:start}.mhead button:hover{background:#edf1f8}
-.mbody{padding:20px 24px 24px}.mbody p+p{margin-top:10px}
+.mbody{padding:20px 24px 24px}.mbody p{margin-top:10px}.mbody>p:first-child,.mbody>div:first-child p:first-child{margin-top:0}
+dl{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f0f4fb}dl div{display:grid;grid-template-columns:5.5em 1fr;padding:3px 0}dt{color:#5a6785}dd{margin:0;font-weight:600}
+.mbody table{margin:10px 0 14px}.mbody th{color:#5a6785}.mbody th,.mbody td{padding:8px 6px;height:auto;border-color:#dfe5f0}.mbody tbody tr{animation:none}.mbody tbody tr:hover{background:none}.mbody td:not(:first-child){white-space:nowrap}
 .mbody mark{background:#cfe6ff;color:inherit;border-radius:3px;padding:1px 3px}
 .zh{margin-top:18px;padding:14px 16px;border-radius:10px;background:#f0f4fb}.zh b{display:block;font-size:14px;color:#5a6785;font-weight:500}
 #toast{position:fixed;z-index:9;left:26%;bottom:30px;transform:translate(-50%,30px);background:#fff;color:#16203a;font-weight:600;padding:13px 24px;border-radius:99px;box-shadow:0 14px 50px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px)}
@@ -138,7 +141,7 @@ dialog::backdrop{background:rgba(3,7,20,.66);backdrop-filter:blur(4px)}
   nav{order:5;width:100%;justify-content:space-between}nav b{display:none}nav button{padding:0 10px;font-size:15px}
   main{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 16px 32px}
   #toast{left:50%;bottom:auto;top:112px;width:max-content}
-  .left{min-height:330px}.panel,.boss{align-self:start}
+  .left{min-height:385px}.panel,.boss{align-self:start}
   #intro{align-items:end;padding:0 24px 12vh}
 }
 @media(max-width:600px){
@@ -162,7 +165,7 @@ dialog::backdrop{background:rgba(3,7,20,.66);backdrop-filter:blur(4px)}
 </header>
 <div id="intro">
   <div id="one"><h1>六家工厂，<br>每天都有货在路上</h1></div>
-  <div id="two"><h1>华东工厂有一批货，<br>要晚到五天</h1><p>四个客户在等，怎么运最划算？</p><button class="go" id="enter">开始处理</button></div>
+  <div id="two"><h1>华东工厂有一批货，<br>要晚到五天</h1><p>台风来了，四个客户在等。怎么运最划算？</p><button class="go" id="enter">开始处理</button></div>
 </div>
 <main id="main"></main>
 
@@ -176,20 +179,32 @@ dialog::backdrop{background:rgba(3,7,20,.66);backdrop-filter:blur(4px)}
 /* ========== 演示数据：要改数字，先改这一段 ========== */
 const ORDERS = [
   {who:'A', city:'马尼拉',   due:8,  at:[14.6,121],   bend:-1},
-  {who:'B', city:'雅加达',   due:10, at:[-6.2,106.8], bend:-.5},
-  {who:'C', city:'胡志明市', due:11, at:[10.8,106.7], bend:.4},
-  {who:'D', city:'曼谷',     due:15, at:[13.7,100.5], bend:1},
+  {who:'B', city:'雅加达',   due:10, at:[-6.2,106.8], bend:.36},
+  {who:'C', city:'胡志明市', due:11, at:[10.8,106.7], bend:.75},
+  {who:'D', city:'曼谷',     due:15, at:[13.7,100.5], bend:1.1},
 ];
 const PRICE = {stay:0, detour:2000, rush:4000};          // 每票多花的运费
-const MODES = {stay:{name:'原路线', day:12}, detour:{name:'绕行', day:10}, rush:{name:'加急', day:8}};
+const MODES = {stay:{name:'原路线', day:12, note:'等台风过后，排队发货'}, detour:{name:'绕行', day:10, note:'避开台风，今天就发'}, rush:{name:'加急', day:8, note:'台风一过，第一班就发'}};
+const PLANNED = 7;                    // 原定几号送达
 const STEPS = [['等订单部确认', 9], ['等承运商报价', 6], ['定方案', 3], ['通知客户', 1]];
 const CARRIER = [['华东工厂', 2], ['华南工厂', 2], ['法国工厂', 1]];
 const MAIL = {
-  log: {title:'RT-0182 班次延后通知', from:'承运商调度中心', time:'1 月 4 日 09:12', body:'<p>您好，</p><p>受天气影响，RT-0182 班次延后，四票货<mark>预计 1 月 12 日送达</mark>。货还没发出，可以改订：</p><p><mark>绕行：1 月 10 日到，每票加 2,000 元</mark></p><p><mark>加急：1 月 8 日到，每票加 4,000 元</mark></p><p>四票可以分开安排，请今天 17:00 前回复。</p>'},
-  ord: {title:'Delivery date for our order', from:'客户 A，马尼拉', time:'1 月 4 日 10:05', body:'<p lang="en">Hello,</p><p lang="en">Please make sure our shipment <mark>arrives on or before January 8</mark>. The parts are <mark>needed for our new line start-up</mark>.</p><div class="zh"><b>AI 翻译</b>请确保我们的货在 1 月 8 日或之前送到，这批零件要用于新产线启动。</div>'},
-  fr:  {title:'Retard de livraison', from:'法国工厂', time:'1 月 4 日 16:30', body:'<p lang="fr">En raison des intempéries, <mark>l’arrivée du lot est reportée de trois jours</mark>.</p><div class="zh"><b>AI 翻译</b>因为天气，这批货晚到三天。</div>'},
+  log: {title:'RT-0182 班次延误通知及改订方案', from:'承运商调度中心', to:'华东工厂物流部', time:'9 月 4 日 09:12', body:`<p>您好，</p>
+    <p>受<mark>台风影响</mark>，RT-0182 班次暂停，贵司的四票货不能按原计划送达。</p>
+    <dl><div><dt>原定送达</dt><dd>9 月 7 日</dd></div><div><dt>现在预计</dt><dd><mark>9 月 12 日，晚 5 天</mark></dd></div><div><dt>货在哪里</dt><dd>还在发货仓，没有发出，可以改订</dd></div></dl>
+    <p>您可以选择以下方案：</p>
+    <table><thead><tr><th>方案</th><th>送达</th><th class="r">每票加价</th></tr></thead><tbody>
+    <tr><td><b>原路线</b>，等台风过后，排队发货</td><td>9 月 12 日</td><td class="r">不加价</td></tr>
+    <tr><td><b>绕行</b>，避开台风，今天就发</td><td><mark>9 月 10 日</mark></td><td class="r"><mark>2,000 元</mark></td></tr>
+    <tr><td><b>加急</b>，台风一过，第一班就发</td><td><mark>9 月 8 日</mark></td><td class="r"><mark>4,000 元</mark></td></tr></tbody></table>
+    <p>四票货可以分别选不同的方案。请在今天 17:00 前回复，方便我们预留舱位。</p><p>承运商调度中心</p>`},
+  ord: {title:'Delivery date for our order', from:'客户 A，马尼拉', to:'华东工厂订单部', time:'9 月 4 日 10:05', body:`<div lang="en"><p>Hello,</p><p>We heard that our shipment, originally due on September 7, may be delayed by the typhoon.</p><p>Our new production line starts on September 9 and needs these parts. Please make sure they <mark>arrive on or before September 8</mark>. We cannot accept a later date.</p><p>Thank you.</p></div>
+    <div class="zh"><b>AI 翻译</b><p>您好，</p><p>听说我们的货受台风影响，原定 9 月 7 日送达，可能要延误。</p><p>我们的新产线 9 月 9 日启动，要用这批零件。请确保 9 月 8 日或之前送到，再晚我们不能接受。</p><p>谢谢。</p></div>`},
+  fr:  {title:'Retard de livraison', from:'法国工厂', to:'区域管理办公室', time:'9 月 4 日 16:30', body:`<div lang="fr"><p>Bonjour,</p><p>En raison des intempéries, l’arrivée du lot prévue le 5 septembre est <mark>reportée au 8 septembre</mark>, soit trois jours de retard.</p><p>Cordialement</p></div>
+    <div class="zh"><b>AI 翻译</b><p>您好，因为天气，原定 9 月 5 日到的一批货推迟到 9 月 8 日，晚三天。</p></div>`},
 };
 const PLACE = {east:[31.2,120.6], south:[23,113.4], north:[39,116.8], mid:[30.5,113.8], west:[30.6,104], france:[47,3], sea:[2,103.5], tokyo:[35.6,139.7], gulf:[25,55]};
+const STORM = [22.6,118.4];
 const FACTORY = ['east','south','north','mid','west','france'];
 
 /* ========== 计算 ========== */
@@ -225,16 +240,16 @@ const foot = k => {
 const views = {
   log: () => `<section class="panel ${s.seen.log ? '' : 'scan'}">
     <h2>核对运输报价</h2>
-    ${file('log', 'AI 已按承运商邮件填好')}
-    <table><thead><tr><th>运输方式</th><th>到货</th><th class="r">每票加价（元）</th></tr></thead><tbody>
-      ${keys.map(k => `<tr data-try="${k}"><td><b>${MODES[k].name}</b></td><td class="n">1 月 ${MODES[k].day} 日</td><td class="r n">${k === 'stay' ? '<span style="padding-right:13px">0</span>' : `<input class="cash n" id="cash-${k}" data-cash="${k}" inputmode="numeric" aria-label="${MODES[k].name}每票加价" value="${money(s.price[k])}" ${s.log ? 'disabled' : ''}>`}</td></tr>`).join('')}
+    ${file('log', '台风延误通知，AI 已按邮件填好')}
+    <table><thead><tr><th>运输方式</th><th>预计送达</th><th class="r">每票加价（元）</th></tr></thead><tbody>
+      ${keys.map(k => `<tr data-try="${k}"><td><b>${MODES[k].name}</b><small>${MODES[k].note}</small></td><td class="n">9 月 ${MODES[k].day} 日${k === 'stay' ? `<small>原定 ${PLANNED} 日</small>` : ''}</td><td class="r n">${k === 'stay' ? '<span style="padding-right:13px">0</span>' : `<input class="cash n" id="cash-${k}" data-cash="${k}" inputmode="numeric" aria-label="${MODES[k].name}每票加价" value="${money(s.price[k])}" ${s.log ? 'disabled' : ''}>`}</td></tr>`).join('')}
     </tbody></table>${foot('log')}</section>`,
 
   ord: () => `<section class="panel ${s.seen.ord ? '' : 'scan'}">
     <h2>确认客户能不能延期</h2>
-    ${file('ord', '客户 A 要求 8 日前到，新产线要用')}
+    ${file('ord', '客户 A：最晚 8 日到，新产线要用')}
     <table><thead><tr><th>客户</th><th>要求到货</th><th>目前</th><th class="r">可以延期</th></tr></thead><tbody>
-      ${ORDERS.map(o => { const d = lateBy(o, 'stay'), need = o.due < MODES.stay.day; return `<tr data-who="${o.who}"><td>${who(o)}</td><td class="n">1 月 ${o.due} 日</td><td><span class="pill ${d ? 'hot' : 'ok'}">${d ? `晚 ${d} 天` : need ? '同意延期' : '按时'}</span></td><td class="r">${need ? `<button class="sw" role="switch" id="sw-${o.who}" data-flex="${o.who}" aria-checked="${!!s.flex[o.who]}" aria-label="客户 ${o.who} 可以延期" ${s.ord ? 'disabled' : ''}></button>` : ''}</td></tr>`; }).join('')}
+      ${ORDERS.map(o => { const d = lateBy(o, 'stay'), need = o.due < MODES.stay.day; return `<tr data-who="${o.who}"><td>${who(o)}</td><td class="n">9 月 ${o.due} 日</td><td><span class="pill ${d ? 'hot' : 'ok'}">${d ? `晚 ${d} 天` : need ? '同意延期' : '按时'}</span></td><td class="r">${need ? `<button class="sw" role="switch" id="sw-${o.who}" data-flex="${o.who}" aria-checked="${!!s.flex[o.who]}" aria-label="客户 ${o.who} 可以延期" ${s.ord ? 'disabled' : ''}></button>` : ''}</td></tr>`; }).join('')}
     </tbody></table>${foot('ord')}</section>`,
 
   sup: () => {
@@ -265,7 +280,7 @@ const views = {
   },
 };
 const left = () => s.view === 'boss' ? '<div class="left"><h1>六家工厂</h1><p class="hot">红线：这个月晚到的货</p></div>'
-  : `<div class="left"><h1>四票货，晚到 5 天</h1><p><span class="pill ${s.done ? 'ok' : 'hot'}">${s.done ? '已处理' : '处理中'}</span></p></div>`;
+  : `<div class="left"><h1>台风延误，四票货晚到 5 天</h1><p class="mute">原定 9 月 ${PLANNED} 日送达，现在预计 9 月 ${MODES.stay.day} 日</p><p class="mute small"><i class="dash"></i>原路线　<i class="dash solid"></i>现在选的路线</p><p><span class="pill ${s.done ? 'ok' : 'hot'}">${s.done ? '已处理' : '处理中'}</span></p></div>`;
 
 /* ========== 画页面 ========== */
 const TABS = [['log','物流'], ['ord','订单部'], ['sup','供应链'], ['boss','管理者']];
@@ -306,7 +321,7 @@ function think() {                    // 把所有搭配放慢了演一遍，航
 }
 function openMail(k) {
   const m = MAIL[k];
-  $('mail').innerHTML = `<div class="mhead"><div><h2>${m.title}</h2><p>${m.from}，${m.time}</p></div><button id="close" aria-label="关闭">×</button></div><div class="mbody">${m.body}</div>`;
+  $('mail').innerHTML = `<div class="mhead"><div><h2>${m.title}</h2><p>发件人：${m.from}</p><p>收件人：${m.to}</p><p>时间：${m.time}</p></div><button id="close" aria-label="关闭">×</button></div><div class="mbody">${m.body}</div>`;
   $('mail').showModal();
 }
 function reset() { clearInterval(timer); s = start(); document.body.classList.remove('live'); $('main').innerHTML = ''; intro(); }
@@ -359,7 +374,7 @@ const small = () => W <= 1000;
 const SHOTS = {                       // 每个场景的镜头：经度、纬度、半径、圆心
   intro: () => small() ? [70, 24, W * .42, W / 2, H * .34] : [70, 24, H * .39, W * .7, H * .52],
   alert: () => small() ? [112, 16, W * .74, W / 2, H * .3] : [111, 14, H * .8, W * .72, H * .52],
-  work:  () => small() ? [111, 13, W * .8, W * .52, 270] : [111, 13, H * .92, W * .27, H * .55],
+  work:  () => small() ? [111, 13, W * .8, W * .52, 325] : [111, 13, H * .92, W * .27, H * .55],
   boss:  () => small() ? [62, 26, Math.min(W * .37, 160), W * .43, 300] : [62, 26, Math.min(W * .23, H * .38), W * .255, H * .56],
 };
 let cam = null;
@@ -368,7 +383,7 @@ const TINT = {rush:'255,255,255', detour:'140,200,255', stay:'150,170,215', late
 const BEND = {rush:0, detour:.32, stay:.07};
 const arcs = ORDERS.map(o => ({mode:'stay', off:BEND.stay * o.bend, to:BEND.stay * o.bend, rgb:TINT.late, late:0}));
 function setArcs(modes, quiet) {
-  arcs.forEach((a, i) => { const o = ORDERS[i], k = modes[i]; a.mode = k; a.to = BEND[k] * o.bend; a.late = lateBy(o, k); a.rgb = a.late || (s.view === 'log' && k === 'stay') ? TINT.late : TINT[k]; a.quiet = quiet; });
+  arcs.forEach((a, i) => { const o = ORDERS[i], k = modes[i]; a.mode = k; a.to = BEND[k] * o.bend; a.late = lateBy(o, k); a.rgb = (s.view === 'log' ? k === 'stay' : a.late) ? TINT.late : TINT[k]; a.quiet = quiet; });
 }
 function route() {
   scene = s.view === 'boss' ? 'boss' : 'work';
@@ -398,13 +413,27 @@ function arc(a, b, off, lift, rgb, upto, now, speed, wide = 1, letter = '', dim 
   g.strokeStyle = `rgba(${rgb},.16)`; g.lineWidth = 8 * wide; g.stroke();
   g.strokeStyle = `rgba(${rgb},.85)`; g.lineWidth = 1.8 * wide; g.stroke();
   if (letter) {                       // 带字母的货，沿着自己的线走
-    if (upto === 1) { const p = arcPoint(a, b, off, lift, calm ? .5 : .12 + .7 * ((now * speed) % 1)); badge(letter, p[0], p[1], rgb, 13); }
+    if (upto === 1) { const k = calm ? .5 : (now * speed) % 1, p = arcPoint(a, b, off, lift, .1 + .78 * k); g.globalAlpha = dim * Math.min(1, k * 9, (1 - k) * 9); badge(letter, p[0], p[1], rgb, 13); }
   } else if (upto === 1 && !calm) for (let j = 0; j < 2; j++) {
     const p = arcPoint(a, b, off, lift, (now * speed + j / 2) % 1); if (p[2] < 0) continue;
     const r = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], 11); r.addColorStop(0, '#fff'); r.addColorStop(.25, `rgba(${rgb},.9)`); r.addColorStop(1, `rgba(${rgb},0)`);
     g.fillStyle = r; g.beginPath(); g.arc(p[0], p[1], 11, 0, 7); g.fill();
   }
   g.globalAlpha = 1;
+}
+function trace(o, k) {                  // 换了路线以后，原路线留成虚线
+  g.beginPath(); for (let i = 0; i <= 30; i++) { const p = arcPoint(vec(...PLACE.east), vec(...o.at), BEND.stay * o.bend, .06, i / 30); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+  g.globalAlpha = k; g.setLineDash([3, 7]); g.lineWidth = 2; g.strokeStyle = 'rgba(255,160,135,.8)'; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+}
+function typhoon(now, k) {
+  const p = proj(...vec(...STORM)), q = cam[2] * .068; if (p[2] < .1) return;
+  g.save(); g.translate(p[0], p[1]); g.globalAlpha = k;
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, q * 1.35); r.addColorStop(0, 'rgba(225,238,255,.5)'); r.addColorStop(.6, 'rgba(170,200,250,.22)'); r.addColorStop(1, 'rgba(150,185,255,0)');
+  g.fillStyle = r; g.beginPath(); g.arc(0, 0, q * 1.35, 0, 7); g.fill();
+  g.rotate(calm ? 0 : -now * .9); g.lineCap = 'round';
+  for (let j = 0; j < 4; j++) { g.rotate(Math.PI / 2); g.beginPath(); for (let i = 0; i <= 18; i++) { const u = i / 18, a = -u * 2.3, d = q * (.24 + .8 * u); i ? g.lineTo(Math.cos(a) * d, Math.sin(a) * d) : g.moveTo(Math.cos(a) * d, Math.sin(a) * d); } g.lineWidth = q * .13; g.strokeStyle = 'rgba(235,243,255,.75)'; g.stroke(); }
+  g.fillStyle = '#0a1b42'; g.beginPath(); g.arc(0, 0, q * .17, 0, 7); g.fill(); g.restore(); g.globalAlpha = 1;
+  tag('台风', p[0], p[1] + q * 1.4, undefined, 'center');
 }
 function badge(letter, x, y, rgb, r) {
   g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.fillStyle = `rgba(${rgb},.3)`; g.fill();
@@ -465,10 +494,13 @@ function frame(ms) {
     FACTORY.forEach(f => spot(f, '140,200,255', now, 26));
   }
   if (scene === 'alert') {
+    typhoon(now, clamp(t / .8));
     ORDERS.forEach((o, i) => arc(V('east'), vec(...o.at), BEND.stay * o.bend, .08, TINT.late, ease(clamp((t - i * .15) / 1.2)), now, .12, 1.2, o.who));
     const p = spot('east', TINT.late, now, 90); if (p) tag('华东工厂', p[0] + 18, p[1] - 20);
   }
   if (scene === 'work') {
+    typhoon(now, 1);
+    if (s.think !== 1) arcs.forEach((a, i) => { if (a.mode !== 'stay') trace(ORDERS[i], s.focus && s.focus !== ORDERS[i].who ? .2 : 1); });
     const dim = i => s.focus && s.focus !== ORDERS[i].who ? .22 : 1;
     arcs.forEach((a, i) => {
       a.off += (a.to - a.off) * (calm ? 1 : 1 - Math.exp(-dt * (a.quiet ? 16 : 6)));
