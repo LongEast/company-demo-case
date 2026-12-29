@@ -51,7 +51,7 @@ nav b{width:22px;height:1px;background:var(--line)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* 工作台 */
-main{display:none;grid-template-columns:minmax(0,1fr) clamp(520px,47vw,700px);gap:28px;padding:6px max(20px,2.4vw) 28px;min-height:calc(100vh - 80px)}
+main{display:none;grid-template-columns:minmax(0,1fr) clamp(560px,47vw,700px);gap:28px;padding:6px max(20px,2.4vw) 28px;min-height:calc((100vh - 84px) / var(--z,1));zoom:var(--z,1)}
 .live main{display:grid}
 .left{pointer-events:none}.left .pill{margin-top:12px}
 .left h1{font-size:clamp(26px,2.7vw,40px);line-height:1.25;font-weight:600;text-shadow:0 2px 24px var(--deep)}
@@ -147,6 +147,37 @@ dl{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f0f4fb}dl div{
 #toast{position:fixed;z-index:9;left:26%;bottom:30px;transform:translate(-50%,30px);background:#fff;color:#16203a;font-weight:600;padding:13px 24px;border-radius:99px;box-shadow:0 14px 50px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* 推演时间线 */
+.line{display:grid;grid-template-columns:minmax(0,9.6em) 6.2em minmax(0,1fr) 3.3em;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--line);transition:background .2s}
+#p-rows .line:hover{background:rgba(140,200,255,.09)}
+.line.axis{grid-template-columns:calc(9.6em + 6.2em + 12px) minmax(0,1fr) 3.3em;border:0;min-height:58px;margin-top:8px}
+.axis label{font-weight:600}.axis small,.cust small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.3}
+.cust{display:flex;align-items:center}.cust>span:last-child{line-height:1.3;white-space:nowrap}.line .who{flex:none}
+.line select{padding:0 8px;height:38px;min-width:0}
+.track2{position:relative;height:36px}.track2::before{content:"";position:absolute;inset:17px 0 auto;height:2px;background:rgba(150,185,255,.22)}
+.axis .track2{height:52px}.axis .track2::before{inset:33px 0 auto}
+.axis .track2>span{position:absolute;top:0;transform:translateX(-50%);font-size:14px;color:var(--mute)}
+.mark{position:absolute;top:4px;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#07122c;background:var(--ok);box-shadow:0 0 16px rgba(111,227,189,.5)}.mark.hot{background:var(--hot);color:#07122c;box-shadow:0 0 18px rgba(255,125,92,.8)}
+.track2 .due{position:absolute;top:0;width:4px;height:36px;margin-left:-2px;border-radius:3px;background:#fff}
+.gap{position:absolute;top:15px;height:6px;background:var(--hot);transition:width .3s}
+#storm{position:absolute;top:13px;height:42px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab;touch-action:pan-y}#storm:active{cursor:grabbing}
+#storm::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:rgba(140,200,255,.4)}#storm::-moz-range-track{height:6px;border-radius:9px;background:rgba(140,200,255,.4)}
+#storm::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-18px;border-radius:50%;border:2px solid #fff;background:#1f4c9a var(--swirl) center/30px no-repeat;box-shadow:0 0 24px rgba(140,200,255,.8)}
+#storm::-moz-range-thumb{box-sizing:border-box;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#1f4c9a var(--swirl) center/30px no-repeat;box-shadow:0 0 24px rgba(140,200,255,.8)}
+#storm:focus-visible{outline:none}#storm:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ice);outline-offset:3px}
+:root{--swirl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath id='a' d='M3 0C5-4 2-9-3-10'/%3E%3Cpath d='M3 0C5-4 2-9-3-10' transform='rotate(120)'/%3E%3Cpath d='M3 0C5-4 2-9-3-10' transform='rotate(240)'/%3E%3C/svg%3E")}
+.key{display:flex;align-items:center}.key i{display:inline-block;margin:0 8px 0 20px}.key i:first-child{margin-left:0}.key .due{width:4px;height:16px;border-radius:3px;background:#fff}.key .dot{width:13px;height:13px;border-radius:50%;background:currentColor}
+.sup .cards button{padding-block:10px}.sup .cards .n{font-size:26px;white-space:nowrap}.cards button{padding-inline:14px}.sup.panel>*+*{margin-top:13px}#p-rows{margin-top:4px!important}.tip{min-height:46px}
+
+/* 40 票货 */
+.now2{display:flex;align-items:center;gap:14px;min-height:66px;border-radius:14px;padding:9px 18px;background:rgba(255,255,255,.06)}.now2 div{flex:1}.now2 b{font-size:19px}.now2 small{display:block;font-size:14px;color:var(--mute)}.now2 .who{margin:0;width:38px;height:38px}
+.lane{border-top:1px solid var(--line);padding-top:12px}.lane p{display:flex;align-items:baseline;gap:10px}.lane p .n{font-size:20px;font-weight:700}.lane small{font-size:14px;color:var(--mute)}
+.lane>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:8px;min-height:36px}.lane.detour>div{min-height:79px}
+.rush>div{background:repeating-linear-gradient(90deg,transparent 0 1px,transparent 1px) ;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.lot{min-height:36px;height:36px;padding:0;border-radius:8px;font-weight:700;color:#07122c;background:var(--ice);animation:lotin .45s cubic-bezier(.2,1.3,.4,1)}.rush .lot{background:#fff}.stay .lot{background:#96aad7}.lot.hot{background:var(--hot)}.lot:hover,.lot.cur{outline:2px solid #fff;outline-offset:2px}
+@keyframes lotin{from{transform:translateX(-120px) scale(1.5);opacity:0}}
+.forty.panel>*+*{margin-top:15px}.forty .vs{min-height:86px;margin-top:15px}.forty .foot{justify-content:space-between}
+
 /* 120 封邮件 */
 #flood{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;background:radial-gradient(120% 90% at 50% 0,#0d2355,#050b1c 70%);color:var(--ink);padding:22px max(20px,3vw);overflow:auto;animation:none}
 #flood[open]{display:flex;flex-direction:column;gap:clamp(10px,2vh,20px)}
@@ -179,7 +210,7 @@ dl{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f0f4fb}dl div{
 }
 @media(max-width:600px){
   .panel,.boss>section{padding:20px 16px;border-radius:16px}
-  nav button i{display:none}nav button{padding:0 8px}nav button.fin>span{color:var(--ok)}nav button>span{text-align:center}select{min-width:5.6em}.why{display:none}.seg button{padding:0 9px}.funnel{gap:7px;font-size:14px}.funnel b{font-size:26px;display:block;margin:0}.flow{grid-template-columns:1fr 1fr}.led b{font-size:22px}.led div{padding:10px;font-size:14px}
+  nav button i{display:none}nav button{padding:0 8px}nav button.fin>span{color:var(--ok)}nav button>span{text-align:center}select{min-width:5.6em}.line{grid-template-columns:minmax(0,1fr) 6em 3.3em;row-gap:0;padding-block:6px}#p-rows .track2{grid-column:1/-1;grid-row:2}#p-rows .r{grid-column:3;grid-row:1}.line.axis{grid-template-columns:minmax(0,1fr)}.axis .r{display:none}.sup .cards .n{font-size:23px}.lane>div{gap:4px}.now2{flex-wrap:wrap}.seg button{padding:0 9px}.funnel{gap:7px;font-size:14px}.funnel b{font-size:26px;display:block;margin:0}.flow{grid-template-columns:1fr 1fr}.led b{font-size:22px}.led div{padding:10px;font-size:14px}
   #flood{padding:16px}.fhead{flex-wrap:wrap}.fhead>div:first-child{flex:1 0 100%}.nums{flex:1;gap:14px;margin:0;justify-content:space-between}.nums b{font-size:26px}.nums div{white-space:nowrap;font-size:13px}.fhead .ghost{padding:0 10px;font-size:14px}.wall button{font-size:13px;padding:0}.form dl{gap:8px 12px}.form dl div{display:block}.fpair{grid-template-columns:minmax(0,1fr);gap:4px}.letter,.form{height:auto;min-height:196px;padding:14px 16px}.wall{grid-template-columns:repeat(8,minmax(0,1fr));flex:none}
   h2{font-size:22px}th,td{padding-inline:4px}td{font-size:15px}
   .who{width:26px;height:26px;margin-right:6px}.city{display:none}
@@ -187,8 +218,7 @@ dl{margin:14px 0;padding:12px 16px;border-radius:10px;background:#f0f4fb}dl div{
   select{padding:0 6px}input.cash{width:5.4em}.think .n{font-size:84px}.three div{padding:10px 12px}
   .step{grid-template-columns:minmax(0,1fr) auto}.step .track{grid-column:1/-1;grid-row:2}
 }
-@media(min-width:1001px) and (min-height:761px) and (max-height:880px){main{zoom:.96;min-height:calc((100vh - 80px)/.96);padding-bottom:10px}}
-@media(min-width:1001px) and (max-height:760px){main{zoom:.81;min-height:calc((100vh - 80px)/.81);padding-bottom:8px}td{height:46px;padding-block:2px}.vs{margin-top:9px}.vs p{padding-block:7px}.panel{padding-block:20px}.panel>*+*{margin-top:14px}.cards button{padding-block:9px}}
+@media(min-width:1001px) and (max-width:1380px){.tip{min-height:70px;display:flow-root}.axis .track2>span:nth-child(even){display:none}.line{grid-template-columns:minmax(0,9.2em) 5.7em minmax(0,1fr) 3em;gap:10px}.line.axis{grid-template-columns:calc(9.2em + 5.7em + 10px) minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -300,23 +330,24 @@ const views = {
     if (waiting().length) return `<section class="panel"><h2>等两个部门确认</h2><table><tbody>
       ${[['log','物流','运输报价'], ['ord','订单部','客户能不能延期']].map(([k, n, t]) => `<tr><td><b>${n}</b></td><td class="mute">${t}</td><td class="r">${s[k] ? '<span class="pill ok">已提交</span>' : `<button class="ghost" data-go="${k}">去填写</button>`}</td></tr>`).join('')}</tbody></table></section>`;
     if (s.think < 2) return `<section class="panel think"><h2>正在推演每一种运法</h2><div class="n" id="count">0</div></section>`;
-    const best = bestPlan(), now = plan(), same = m => m.join() === now.join();
-    const cards = [['推荐方案', best], ['全部加急', ORDERS.map(() => 'rush')], ['全部绕行', ORDERS.map(() => 'detour')]].filter((c, i) => !i || c[1].join() !== best.join());
-    const good = allPlans().filter(m => !lateList(m).length).length, bl = lateList(best);
-    const tip = !s.wait ? '' : (day('rush') >= day('detour') ? '加急也要等台风，和绕行同一天到，不用多花钱。' : '') + (bl.length ? `${bl.map(o => o.who).join('、')} 赶不上了，今天就要和客户商量。` : '还是能全部按时。');
-    return `<section class="panel">
-      <div class="top"><h2>${s.wait ? `万一台风晚走 ${s.wait} 天` : 'AI 推荐的运法'}</h2><div class="seg" role="group" aria-label="台风情况">${['台风按时走','晚走 1 天','晚走 2 天'].map((n, i) => `<button id="wait-${i}" data-wait="${i}" aria-pressed="${s.wait === i}">${n}</button>`).join('')}</div></div>
-      <div class="funnel ${s.seen.best ? '' : 'pop'}"><div><b class="n">${COMBOS}</b>种搭配</div><i></i><div><b class="n">${good}</b>种全部按时</div><i></i><div class="win"><b class="n">1</b>种${good ? '最省钱' : '晚得最少'}</div></div>
-      ${tip ? `<p class="tip"><b>AI 提醒</b>${tip}</p>` : ''}
-      <div class="cards ${s.seen.best ? '' : 'pop'}">${cards.map(([n, m], i) => { const l = lateList(m); return `<button id="card-${i}" data-plan="${m.join()}" aria-pressed="${same(m)}">${n}<span class="n"><span ${i ? '' : `data-up="${cost(m)}"`}>${money(cost(m))}</span> 元</span><small class="${l.length ? 'hot' : 'ok'}">${l.length ? `${l.map(o => o.who).join('、')} 会晚到` : '全部按时'}</small></button>`; }).join('')}</div>
-      <table><thead><tr><th>客户</th><th>运输方式</th><th>到货</th><th class="why">为什么</th><th class="r">运费（元）</th></tr></thead><tbody>
-      ${ORDERS.map((o, i) => { const k = now[i], d = lateBy(o, k); return `<tr data-who="${o.who}"><td>${who(o)}</td><td><select id="mode-${o.who}" data-order="${i}" aria-label="客户 ${o.who} 的运输方式">${keys.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${MODES[x].name}</option>`).join('')}</select></td><td><span class="pill ${d ? 'hot' : 'ok'}">${day(k)} 日到</span></td><td class="why">${why(o, k)}</td><td class="r n">${money(s.price[k])}</td></tr>`; }).join('')}</tbody></table>
-      <div class="foot"><span class="total">合计 <b class="n">${money(cost(now))}</b> 元</span>${s.wait ? '<button class="go" data-wait="0" id="back">回到实际情况</button>' : s.done ? '<button class="go" data-go="boss">下一步：跟踪执行</button>' : '<button class="go" id="decide">确认方案</button>'}</div></section>${s.wait ? '' : vs('凭经验比两三种，情况一变重新来', '每种都推演，说清理由，随时重算')}`;
+    return `<section class="panel sup"><div class="top"><div id="p-head">${sup.head()}</div><button class="ghost more" data-go="forty">40 票货一起来呢</button></div>
+      <div id="p-cards">${sup.cards()}</div><div id="p-tip">${sup.tip()}</div>
+      <div class="line axis"><label for="storm">台风哪天走<small>拖动试试</small></label><div class="track2">${Array.from({length:10}, (_, i) => `<span class="n" style="left:${at(7 + i)}%">${7 + i}</span>`).join('')}
+        <input type="range" id="storm" min="${LEAVE}" max="${LEAVE + 4}" step="1" value="${LEAVE + s.wait}" style="left:calc(${at(LEAVE)}% - 21px);width:calc(${at(LEAVE + 4) - at(LEAVE)}% + 42px)"></div><span class="r small mute">运费</span></div>
+      <div id="p-rows">${sup.rows()}</div>
+      <p class="key small mute"><i class="due"></i>最晚哪天到<i class="dot ok"></i>赶得上<i class="dot hot"></i>赶不上</p>
+      <div id="p-foot">${sup.foot()}</div></section>${vs('凭经验比两三种，情况一变重新来', '情况一变马上重算，还提前说风险')}`;
   },
+
+  forty: () => `<section class="panel forty"><div class="top"><div><h2>加急舱位只有 ${SEATS} 个，给谁</h2></div><button class="ghost" id="z-play">跳到结果</button></div>
+    <div class="now2" id="z-now"></div>
+    ${[['rush','加急'], ['detour','绕行'], ['stay','原路线']].map(([k, n]) => `<div class="lane ${k}"><p><b>${n}</b><span class="n" id="z-n-${k}">0</span><small>${MODES[k].day} 日到</small></p><div id="z-${k}"></div></div>`).join('')}
+    <div class="vs" id="z-sum"></div>
+    <div class="foot"><button class="ghost" data-go="sup">回到四票货</button><span class="small mute">每晚一天的损失是假设值</span></div></section>`,
 
   boss: () => {
     const l = lateList(plan()), w = waiting();
-    const row = s.done ? [l.length ? `${l.map(o => o.who).join('、')} 会晚到` : '预计全部按时', money(cost(plan())) + ' 元', l.length ? 'hot' : 'ok', '已处理'] : [w.length ? `等${w.join('、')}确认` : '等供应链定方案', '', '', '处理中'];
+    const row = s.done ? [l.length ? `${l.map(o => o.who).join('、')} 会晚到` : '预计都赶得上', money(cost(plan())) + ' 元', l.length ? 'hot' : 'ok', '已处理'] : [w.length ? `等${w.join('、')}确认` : '等供应链定方案', '', '', '处理中'];
     return `<div class="boss">
       <section><h2>今天的延误</h2><table><tbody>
         <tr><td><b>华东工厂</b></td><td>${row[0]}</td><td class="r n">${row[1]}</td><td class="r"><span class="pill ${row[2]}">${row[3]}</span></td></tr>
@@ -327,7 +358,7 @@ const views = {
       ${vs('打电话问进度，月底才汇总', '进度随时看，重复的问题马上提醒')}</div>`;
   },
 };
-const left = () => s.view === 'boss' ? '<div class="left"><h1>六家工厂</h1><p class="hot">红线：这个月晚到的货</p></div>'
+const left = () => s.view === 'forty' ? '<div class="left"><h1>40 票货，一起受影响</h1><p class="mute">橙线：还没安排，或者赶不上</p></div>' : s.view === 'boss' ? '<div class="left"><h1>六家工厂</h1><p class="hot">红线：这个月晚到的货</p></div>'
   : `<div class="left"><h1>台风延误，四票货晚到 5 天</h1><p class="mute">原定 9 月 ${PLANNED} 日送达，现在预计 9 月 ${MODES.stay.day} 日</p><p class="mute small"><i class="dash"></i>原路线　<i class="dash solid"></i>现在选的路线</p><p><span class="pill ${s.done ? 'ok' : 'hot'}">${s.done ? '已处理' : '处理中'}</span></p></div>`;
 
 /* ========== 画页面 ========== */
@@ -336,11 +367,11 @@ let timer = 0, toastTimer = 0;
 function toast(t) { $('toast').textContent = t; $('toast').className = 'on'; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').className = '', 2600); }
 function draw(enter) {
   const f = document.activeElement?.id, fin = {log:s.log, ord:s.ord, sup:s.done};
-  $('tabs').innerHTML = TABS.map(([k, n, d]) => `<button id="tab-${k}" data-go="${k}" class="${fin[k] ? 'fin' : ''}" aria-current="${s.view === k}"><i></i><span>${n}<small>${d}</small></span></button>`).join('<b></b>');
+  $('tabs').innerHTML = TABS.map(([k, n, d]) => `<button id="tab-${k}" data-go="${k}" class="${fin[k] ? 'fin' : ''}" aria-current="${s.view === k || (s.view === 'forty' && k === 'sup')}"><i></i><span>${n}<small>${d}</small></span></button>`).join('<b></b>');
   $('main').className = enter ? 'enter' : '';
   $('main').innerHTML = left() + (s.view === 'boss' ? views.boss() : `<div class="work">${views[s.view]()}</div>`);
-  if (f) $(f)?.focus({preventScroll:true});
-  s.focus = ''; route();
+  fit(); if (f) $(f)?.focus({preventScroll:true});
+  s.focus = ''; if (s.view === 'sup') slideDots(); else dots = {}; route();
   if (enter) document.querySelectorAll('[data-up]').forEach(countUp);
 }
 function countUp(el) {
@@ -352,9 +383,10 @@ function countUp(el) {
 function go(v) {
   if (s.view && s.view !== 'sup') s.seen[s.view] = 1;
   if (s.view === 'sup' && s.think === 2) s.seen.best = 1;
-  clearInterval(timer); if (s.think === 1) s.think = 0;
+  clearInterval(timer); zrun++; if (s.think === 1) s.think = 0;
   s.view = v; s.wait = 0; s.sim = null; document.body.classList.add('live');
   draw(true); scrollTo({top:0});
+  if (v === 'forty') zPlay();
   if (v === 'sup' && !waiting().length && s.think === 0) think();
 }
 function think() {                    // 把所有搭配放慢了演一遍，航线跟着变
@@ -372,7 +404,7 @@ function openMail(k) {
   $('mail').innerHTML = `<div class="mhead"><div><h2>${m.title}</h2><p>发件人：${m.from}</p><p>收件人：${m.to}</p><p>时间：${m.time}</p></div><button id="close" aria-label="关闭">×</button></div><div class="mbody">${m.body}</div>`;
   $('mail').showModal();
 }
-function reset() { clearInterval(timer); s = start(); document.body.classList.remove('live'); $('main').innerHTML = ''; intro(); }
+function reset() { clearInterval(timer); zrun++; s = start(); document.body.classList.remove('live'); $('main').innerHTML = ''; intro(); }
 
 function pick(m) { if (s.wait) s.sim = m; else { s.modes = m; s.done = false; } s.seen.best = 1; draw(); }
 document.addEventListener('click', e => {
@@ -382,6 +414,8 @@ document.addEventListener('click', e => {
   else if (b.id === 'many') openFlood();
   else if (b.id === 'f-close') box().close();
   else if (b.id === 'f-play') b.textContent === '跳到结果' ? finish() : play();
+  else if (b.id === 'z-play') b.textContent === '跳到结果' ? zEnd() : zPlay();
+  else if (b.dataset.lot && $('z-play').textContent === '再放一遍') { document.querySelectorAll('.lot').forEach(x => x.classList.toggle('cur', x === b)); zNow(LOTS[b.dataset.lot], SMART[b.dataset.lot]); }
   else if (b.dataset.tile) showTile(+b.dataset.tile);
   else if (b.id === 'close') $('mail').close();
   else if (b.id === 'enter') go('log');
@@ -402,14 +436,90 @@ document.addEventListener('change', e => {
   if (t.dataset.order) { const m = plan().slice(); m[t.dataset.order] = t.value; pick(m); }
   if (t.dataset.cash) { const n = Number(t.value.replace(/[,，\s]/g, '')); if (t.value.trim() && Number.isFinite(n) && n >= 0 && n < 1e7) { s.price[t.dataset.cash] = Math.round(n); changed(); } t.value = money(s.price[t.dataset.cash]); }
 });
+document.addEventListener('input', e => { if (e.target.id === 'storm') { s.wait = e.target.value - LEAVE; s.sim = null; s.seen.best = 1; patchSup(); } });
 document.addEventListener('pointerover', e => {              // 鼠标放到哪一行，地图上就突出哪条线
-  const r = e.target.closest?.('tr[data-who],tr[data-try]'); s.focus = r?.dataset.who || '';
+  const r = e.target.closest?.('[data-who],tr[data-try]'); s.focus = r?.dataset.who || '';
   const t = r?.dataset.try || ''; if (s.view === 'log' && t !== s.try) { s.try = t; route(); }
 });
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || $('mail').open || $('flood').open || e.target.matches?.('input,select')) return;
   const t = TABS[e.key - 1]; if (t) go(t[0]);
 });
+
+/* ---------- 推演页：时间线 ---------- */
+const LEAVE = 7;                      // 预报台风几号走；加急是台风走后第二天到
+const at = d => +((d - 6.55) / 9.9 * 100).toFixed(2);
+const extended = (o, k) => s.flex[o.who] && !lateBy(o, k) && day(k) > o.due;
+const sup = {
+  head() { const good = allPlans().filter(m => !lateList(m).length).length;
+    return `<h2>${s.wait ? `万一台风 ${LEAVE + s.wait} 日才走` : 'AI 推荐的运法'}</h2><p class="mute small">比了 ${COMBOS} 种搭配，${good ? `${good} 种都赶得上，选最省钱的` : '没有一种全赶得上，选晚得最少的'}</p>`; },
+  cards() { const best = bestPlan(), now = plan(), list = [['推荐方案', best], ['全部加急', ORDERS.map(() => 'rush')], ['全部绕行', ORDERS.map(() => 'detour')]];
+    return `<div class="cards ${s.seen.best ? '' : 'pop'}">${list.map(([n, m], i) => { const l = lateList(m); return `<button id="card-${i}" data-plan="${m.join()}" aria-pressed="${m.join() === now.join() && (!i || m.join() !== best.join())}">${n}<span class="n"><span ${i ? '' : `data-up="${cost(m)}"`}>${money(cost(m))}</span> 元</span><small class="${l.length ? 'hot' : 'ok'}">${l.length ? `${l.map(o => o.who).join('、')} 赶不上` : '都赶得上'}</small></button>`; }).join('')}</div>`; },
+  tip() {
+    const now = plan(), l = lateList(now), names = x => x.map(o => o.who).join('、'); let t = '';
+    if (s.wait && day('rush') >= day('detour')) t = `加急${day('rush') > day('detour') ? '比绕行还晚' : '和绕行同一天到'}，不用多花钱。`;
+    if (l.length) t += `${names(l)} 赶不上，今天就联系客户。`;
+    else if (!s.wait) { s.wait = 1; const risk = lateList(now); s.wait = 0; t = risk.length ? `台风只要晚走 1 天，${names(risk)} 就赶不上，今天先打个招呼。` : '台风晚走 1 天，也不影响。'; }
+    return `<p class="tip"><b>AI 提醒</b>${t || '都还赶得上。'}</p>`; },
+  rows() { const now = plan();
+    return ORDERS.map((o, i) => { const k = now[i], d = lateBy(o, k), a = at(limit(o)), b = at(day(k));
+      return `<div class="line" data-who="${o.who}"><div class="cust"><span class="who">${o.who}</span><span>${o.city}<small>${why(o, k)}</small></span></div>
+        <select id="mode-${o.who}" data-order="${i}" aria-label="客户 ${o.who} 的运输方式">${keys.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${MODES[x].name}</option>`).join('')}</select>
+        <div class="track2" role="img" aria-label="最晚 ${limit(o)} 日到，预计 ${day(k)} 日到"><i class="gap" style="left:${a}%;width:${d ? b - a : 0}%"></i><i class="due" style="left:${a}%"></i><b class="n mark ${d ? 'hot' : 'ok'}" data-dot="${o.who}" style="left:${b}%">${day(k)}</b></div>
+        <span class="r n">${money(s.price[k])}</span></div>`; }).join(''); },
+  foot() { return `<div class="foot"><span class="total">合计 <b class="n">${money(cost(plan()))}</b> 元</span>${s.wait ? '<button class="go" data-wait="0" id="back">回到按预报</button>' : s.done ? '<button class="go" data-go="boss">下一步：跟踪执行</button>' : '<button class="go" id="decide">确认方案</button>'}</div>`; },
+};
+let dots = {};
+function slideDots() {                // 圆点从旧日期滑到新日期
+  document.querySelectorAll('[data-dot]').forEach(e => { const k = e.dataset.dot, to = e.style.left; if (!calm && dots[k] && dots[k] !== to) e.animate([{left:dots[k]}, {left:to}], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'}); dots[k] = to; });
+}
+function fit() {                      // 电脑上自动缩放，保证一屏放得下
+  const m = $('main'), box = m.lastElementChild; m.style.setProperty('--z', 1); if (small() || !box) return;
+  for (let n = 0, z = 1; n < 3; n++) { const h = box.offsetHeight + 40, room = (innerHeight - m.getBoundingClientRect().top - scrollY) / z; if (h <= room) break; z = Math.max(.6, z * room / h * .995); m.style.setProperty('--z', z.toFixed(3)); }
+}
+function patchSup() { for (const k of ['head','cards','tip','rows','foot']) $('p-' + k).innerHTML = sup[k](); slideDots(); route(); }
+
+/* ---------- 40 票货抢 10 个加急舱位 ---------- */
+const SEATS = 10;
+const CITY = [['马尼拉',14.6,121], ['宿务',10.3,123.9], ['达沃',7.1,125.6], ['雅加达',-6.2,106.8], ['泗水',-7.3,112.7], ['新加坡',1.3,103.8], ['吉隆坡',3.1,101.7], ['槟城',5.4,100.3], ['胡志明市',10.8,106.7], ['河内',21,105.8], ['曼谷',13.7,100.5], ['金边',11.6,104.9], ['古晋',1.6,110.3], ['哥打京那巴鲁',6,116.1]];
+const REASON = {                      // loss：假设每晚一天损失多少元
+  line:{name:'新产线等着用', loss:50000}, stock:{name:'客户库存快用完了', loss:20000}, fine:{name:'合同有延误罚款', loss:8000}, plain:{name:'普通订单', loss:2500},
+};
+const FROM = ['east','south','mid','west'], FROM_NAME = {east:'华东工厂', south:'华南工厂', mid:'华中工厂', west:'西南工厂'};
+const LOTS = (() => {                 // 按客户来催的先后排
+  const why = 'fine plain fine plain stock fine line stock line stock line stock line line'.split(' '), rest = 'plain fine plain stock plain plain fine plain'.split(' ');
+  const pos = [0,1,3,4,6,8,11,13,16,19,23,27,31,36]; let u = 0, v = 0, seed = 11; const rnd = n => (seed = (seed * 16807) % 2147483647) % n;
+  return Array.from({length:40}, (_, i) => { const urgent = pos.includes(i), due = urgent ? 8 : v % 13 < 8 ? 10 + v % 2 : 12 + v % 4; return {no:i + 1, from:FROM[rnd(4)], city:CITY[rnd(CITY.length)], due, why:urgent ? why[u++] : rest[v++ % 8], bend:(rnd(9) - 4) / 4}; });
+})();
+const lossOf = (l, k) => Math.max(0, MODES[k].day - l.due) * REASON[l.why].loss;
+const noRush = l => ['detour','stay'].reduce((a, b) => lossOf(l, b) + PRICE[b] < lossOf(l, a) + PRICE[a] ? b : a);
+function share(pickers) { const seat = new Set(pickers.slice(0, SEATS)); return LOTS.map(l => seat.has(l) ? 'rush' : noRush(l)); }
+// 舱位给"不加急会多损失最多"的那几票；只有一种舱位有限，这样分就是损失最小的分法
+const gain = l => lossOf(l, noRush(l)) + PRICE[noRush(l)] - lossOf(l, 'rush') - PRICE.rush;
+const RANK = [...LOTS].sort((a, b) => gain(b) - gain(a) || a.no - b.no);
+const SMART = share(RANK.filter(l => gain(l) > 0)), QUEUE = share(LOTS.filter(l => gain(l) > 0));
+const lossSum = m => LOTS.reduce((t, l, i) => t + lossOf(l, m[i]), 0);
+let zrun = 0, zdone = new Set(), zsel = -1;
+const wan = n => +(n / 10000).toFixed(1) + ' 万元';
+function zNow(l, k) { $('z-now').innerHTML = l ? `<span class="who n">${l.no}</span><div><b>${REASON[l.why].name}</b><small>${FROM_NAME[l.from]}发往${l.city[0]}，${l.due} 日前要</small></div><span class="pill ${lossOf(l, k) ? 'hot' : 'ok'}">${MODES[k].name}，${lossOf(l, k) ? `晚 ${MODES[k].day - l.due} 天` : '赶得上'}</span>` : '<span class="mute">40 票货都在等，AI 先看谁耽误的后果最大</span>'; zsel = l ? l.no - 1 : -1; }
+function zPut(l) {
+  const i = l.no - 1, k = SMART[i], b = document.createElement('button'); zdone.add(i);
+  b.className = `n lot ${lossOf(l, k) ? 'hot' : ''}`; b.dataset.lot = i; b.textContent = l.no; b.setAttribute('aria-label', `第 ${l.no} 票，${REASON[l.why].name}`);
+  $('z-' + k).append(b); $('z-n-' + k).textContent = $('z-' + k).childElementCount + (k === 'rush' ? ` / ${SEATS}` : ' 票');
+}
+async function zPlay() {
+  const my = ++zrun; zdone = new Set(); keys.forEach(k => { $('z-' + k).innerHTML = ''; $('z-n-' + k).textContent = k === 'rush' ? `0 / ${SEATS}` : '0 票'; }); $('z-sum').innerHTML = ''; $('z-play').textContent = '跳到结果'; zNow();
+  if (calm) return zEnd();
+  await nap(2200);
+  for (let n = 0; n < RANK.length; n++) { if (my !== zrun) return; const l = RANK[n]; zNow(l, SMART[l.no - 1]); zPut(l); await nap(n < 3 ? 1100 : n < SEATS ? 420 : 95); }
+  if (my === zrun) { await nap(300); if (my === zrun) zEnd(); }
+}
+function zEnd() {
+  zrun++; RANK.forEach(l => { if (!zdone.has(l.no - 1)) zPut(l); });
+  const lates = m => LOTS.filter((l, i) => lossOf(l, m[i])).length;
+  $('z-sum').innerHTML = `<p><b>传统</b>谁先来催，先给谁。延误损失约 ${wan(lossSum(QUEUE))}</p><p><b>用 AI</b>谁耽误的后果大，先给谁。损失约 ${wan(lossSum(SMART))}</p>`;
+  $('z-now').innerHTML = `<div><b>${lates(SMART)} 票还是赶不上，但都是损失最小的</b><small>点任意一票，看为什么这么排</small></div>`; zsel = -1; $('z-play').textContent = '再放一遍';
+}
 
 /* ========== 邮件很多的时候：120 封自动填单 ========== */
 const MINUTES = 3;                    // 假设：手动录一封要几分钟
@@ -519,12 +629,13 @@ for (let i = 0; i < N; i++) {
 const STARS = Array.from({length:150}, () => [Math.random(), Math.random(), Math.random()]);
 let W, H, dpr, born = 0, hot = 0, scene = 'intro';
 const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; };
-addEventListener('resize', size); size();
+addEventListener('resize', () => { size(); if (s.view) fit(); }); size();
 const small = () => W <= 1000;
 const SHOTS = {                       // 每个场景的镜头：经度、纬度、半径、圆心
   intro: () => small() ? [70, 24, W * .42, W / 2, H * .34] : [70, 24, H * .39, W * .7, H * .52],
   alert: () => small() ? [112, 16, W * .74, W / 2, H * .3] : [111, 14, H * .8, W * .72, H * .52],
   work:  () => small() ? [111, 13, W * .8, W * .52, 325] : [111, 13, H * .92, W * .27, H * .55],
+  forty: () => small() ? [111, 11, W * .74, W * .5, 325] : [111, 11, H * .84, W * .27, H * .54],
   boss:  () => small() ? [62, 26, Math.min(W * .37, 160), W * .43, 300] : [62, 26, Math.min(W * .23, H * .38), W * .255, H * .56],
 };
 let cam = null;
@@ -536,7 +647,7 @@ function setArcs(modes, quiet) {
   arcs.forEach((a, i) => { const o = ORDERS[i], k = modes[i]; a.mode = k; a.to = BEND[k] * o.bend; a.late = lateBy(o, k); a.rgb = (s.view === 'log' ? k === 'stay' : a.late) ? TINT.late : TINT[k]; a.quiet = quiet; });
 }
 function route() {
-  scene = s.view === 'boss' ? 'boss' : 'work';
+  scene = s.view === 'boss' || s.view === 'forty' ? s.view : 'work';
   const all = k => ORDERS.map(() => k);
   if (s.view === 'log' && s.try) setArcs(all(s.try));
   else if (s.view === 'sup' && s.think === 2 && !waiting().length) setArcs(plan());
@@ -575,15 +686,16 @@ function trace(o, k) {                  // 换了路线以后，原路线留成�
   g.beginPath(); for (let i = 0; i <= 30; i++) { const p = arcPoint(vec(...PLACE.east), vec(...o.at), BEND.stay * o.bend, .06, i / 30); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
   g.globalAlpha = k; g.setLineDash([3, 7]); g.lineWidth = 2; g.strokeStyle = 'rgba(255,160,135,.8)'; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
 }
+let swell = 1;
 function typhoon(now, k) {
-  const p = proj(...vec(...STORM)), q = cam[2] * .068; if (p[2] < .1) return;
+  const p = proj(...vec(...STORM)), q = cam[2] * .068 * (swell += (1 + s.wait * .08 - swell) * .1); if (p[2] < .1) return;
   g.save(); g.translate(p[0], p[1]); g.globalAlpha = k;
   const r = g.createRadialGradient(0, 0, 0, 0, 0, q * 1.35); r.addColorStop(0, 'rgba(225,238,255,.5)'); r.addColorStop(.6, 'rgba(170,200,250,.22)'); r.addColorStop(1, 'rgba(150,185,255,0)');
   g.fillStyle = r; g.beginPath(); g.arc(0, 0, q * 1.35, 0, 7); g.fill();
   g.rotate(calm ? 0 : -now * .9); g.lineCap = 'round';
   for (let j = 0; j < 4; j++) { g.rotate(Math.PI / 2); g.beginPath(); for (let i = 0; i <= 18; i++) { const u = i / 18, a = -u * 2.3, d = q * (.24 + .8 * u); i ? g.lineTo(Math.cos(a) * d, Math.sin(a) * d) : g.moveTo(Math.cos(a) * d, Math.sin(a) * d); } g.lineWidth = q * .13; g.strokeStyle = 'rgba(235,243,255,.75)'; g.stroke(); }
   g.fillStyle = '#0a1b42'; g.beginPath(); g.arc(0, 0, q * .17, 0, 7); g.fill(); g.restore(); g.globalAlpha = 1;
-  tag(s.wait ? `台风，晚走 ${s.wait} 天` : '台风', p[0], p[1] + q * 1.4, undefined, 'center');
+  tag('台风', p[0], p[1] + q * 1.4, undefined, 'center');
 }
 function badge(letter, x, y, rgb, r) {
   g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.fillStyle = `rgba(${rgb},.3)`; g.fill();
@@ -662,9 +774,21 @@ function frame(ms) {
       const c = arcs[i], p = proj(...vec(...o.at)), side = o.who === 'D' || o.who === 'C' ? -1 : 1, al = side < 0 ? 'right' : 'left', y = p[1] - (o.who === 'D' ? 22 : 0); if (p[2] < .05) return;
       g.globalAlpha = dim(i); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill();
       if (t > .7) { tag(`${o.who} ${o.city}`, p[0] + 13 * side, y - 1, undefined, al);
-        if (s.think !== 1) tag(s.view === 'log' ? `${day(c.mode)} 日到` : `${s.view === 'sup' && s.think === 2 ? MODES[c.mode].name + '，' : ''}${c.late ? `晚 ${c.late} 天` : '按时'}`, p[0] + 13 * side, y + 20, s.view === 'log' ? TINT.detour : c.late ? TINT.late : '111,227,189', al); }
+        if (s.think !== 1) tag(s.view === 'log' ? `${day(c.mode)} 日到` : `${s.view === 'sup' && s.think === 2 ? MODES[c.mode].name + '，' : ''}${c.late ? `晚 ${c.late} 天` : extended(o, c.mode) ? '同意延期' : '按时'}`, p[0] + 13 * side, y + 20, s.view === 'log' ? TINT.detour : c.late ? TINT.late : '111,227,189', al); }
       g.globalAlpha = 1;
     });
+  }
+  if (scene === 'forty') {
+    typhoon(now, 1);
+    LOTS.forEach((l, i) => {          // 40 条细线，安排好一票就变色
+      const on = zdone.has(i), k = SMART[i], rgb = !on || lossOf(l, k) ? TINT.late : TINT[k], a = V(l.from), b = vec(l.city[1], l.city[2]), off = l.bend * .16, up = ease(clamp((t - i * .025) / 1.1)), pick = zsel === i;
+      g.beginPath(); for (let j = 0; j <= 26; j++) { const p = arcPoint(a, b, off, .06, j / 26 * up); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+      g.strokeStyle = `rgba(${rgb},${pick ? 1 : zsel >= 0 ? .38 : .62})`; g.lineWidth = pick ? 4 : 1.5; g.stroke();
+      if (up === 1) { const p = arcPoint(a, b, off, .06, calm ? .5 : (now * .16 + i * .137) % 1); g.fillStyle = `rgb(${rgb})`; g.beginPath(); g.arc(p[0], p[1], pick ? 6 : 3, 0, 7); g.fill(); }
+      const e = proj(...b); g.fillStyle = '#fff'; g.beginPath(); g.arc(e[0], e[1], pick ? 5 : 2.4, 0, 7); g.fill();
+    });
+    FROM.forEach(f => { const p = spot(f, '140,200,255', now, 0); if (p && (f === 'east' || f === 'south')) tag(FROM_NAME[f], p[0] + 14, p[1] - 16); });
+    if (zsel >= 0) { const c = LOTS[zsel].city, p = proj(...vec(c[1], c[2])); tag(c[0], p[0] + 12, p[1] + 16); }
   }
   if (scene === 'boss') {
     LANES.forEach(([a, b, o], i) => arc(V(a), V(b), o, .2, TINT.late, ease(clamp((t - .5 - i * .18) / 1.1)), now, .16));
