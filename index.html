@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨部门异常协作演示</title>
+<style>
+:root{color-scheme:light;--bg:#e7e4df;--ink:#171513;--mute:#5f5a53;--line:#cfcac2;--red:#b8301a;--pale:#f7e3dd;--ok:#2d5b45;--panel:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.2}
+h2{font-size:24px;line-height:1.3}
+h3{font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.mute{color:var(--mute)} .small{font-size:14px} .red{color:var(--red)} .ok{color:var(--ok)}
+.go{background:var(--ink);color:#fff;padding:10px 22px;font-weight:600;border-radius:4px}
+.go:hover{background:var(--red)}
+.link{text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mute);font-size:14px;text-align:left}
+th,td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;white-space:nowrap}
+
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px;font-size:14px}
+.title{padding-block:26px 20px}
+.title p{margin-top:8px}
+
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+nav button{text-align:left;padding:10px 14px;border-radius:6px 6px 0 0;line-height:1.35}
+nav b{display:block;font-size:18px}
+nav span{font-size:14px;color:var(--mute)}
+nav button[aria-current=true]{background:var(--ink);color:#fff}
+nav button[aria-current=true] span{color:#d9d4cc}
+
+.desk{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;padding-block:24px 48px;align-items:start}
+.work,.sheet,.card{background:var(--panel);border-radius:6px;padding:24px}
+.work>*+*{margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.mail,.facts h3+button{margin-top:8px}
+.mail{background:#f4f2ee;padding:16px;border-radius:4px}
+.mail p+p{margin-top:8px}
+mark{background:none;color:inherit;padding:1px 2px;border-radius:2px;transition:background .2s}
+mark.on{background:#ffd9ce}
+.facts button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+.facts button:hover,.facts button.on{color:var(--red)}
+.facts b{text-align:right}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{padding:4px 12px;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.sheet{border-top:6px solid var(--red)}
+.sheet li{padding:14px 0;border-top:1px solid var(--line)}
+.sheet ol{list-style:none;padding:0;margin-top:12px}
+.sheet h3{display:flex;justify-content:space-between;gap:8px}
+.sheet h3 span{font-size:14px;font-weight:500}
+.sheet .wait{color:var(--mute)}
+.new{animation:land 1s ease-out}
+@keyframes land{from{background:#ffd9ce}to{background:transparent}}
+
+.ai{background:var(--pale);border-radius:6px;padding:20px}
+.ai ul{padding-left:1.2em;margin-top:8px}
+.ai .best{font-size:20px;font-weight:700;line-height:1.45;margin-top:12px}
+.plan td:first-child{width:44px;padding-left:10px}
+.plan input{width:20px;height:20px;accent-color:var(--red);display:block}
+.plan label{display:block;font-weight:600;cursor:pointer}
+.plan tr.rec td{background:var(--pale)}
+.tag{font-size:14px;color:var(--red);font-weight:600;white-space:nowrap}
+
+.boss{padding-block:24px 48px;display:grid;gap:24px}
+.now{background:var(--red);color:#fff;border-radius:6px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+.now.done{background:var(--ok)}
+.now strong{font-size:clamp(22px,2.6vw,30px);line-height:1.3;display:block}
+.now .big{font-size:clamp(26px,3vw,36px);font-weight:700;white-space:nowrap}
+.bar{margin-top:14px}
+.bar div{display:flex;justify-content:space-between;gap:12px}
+.bar i{display:block;height:12px;background:#b9b3a9;border-radius:2px;margin-top:4px}
+.bar.top i{background:var(--red)}
+.dots{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dots i{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+.card p{margin-top:8px}
+details{margin-top:4px} summary{cursor:pointer;font-size:14px;color:var(--mute);padding:6px 0}
+
+@media(max-width:860px){.desk,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .title{padding-block:18px 14px}
+  nav .wrap{gap:2px;padding-inline:8px}
+  nav button{padding:8px 6px;text-align:center} nav b{font-size:16px} nav span{font-size:13px}
+  .work,.sheet,.card{padding:18px 16px}
+  table{font-size:14px} th,td{padding-right:6px} .seg{display:grid} .seg button{padding:4px 8px}
+  .plan td:first-child{width:38px}
+  .work td b+.small{display:block;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span>演示数据，AI 结果为预设</span><button id="reset">重新开始</button></div></header>
+<div class="wrap title">
+  <h1>一批货要晚到，几个部门一起定怎么办</h1>
+  <p class="mute">华东工厂，四票货，原定 1 月 7 日送达，因天气延后到 1 月 12 日</p>
+</div>
+<nav aria-label="切换视角"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<script>
+{
+/* ---------- 演示数据：要改数字，只改这一段 ---------- */
+const ORDERS = [
+  {id:'SO-101', who:'A', due:8},
+  {id:'SO-102', who:'B', due:10},
+  {id:'SO-103', who:'C', due:11},
+  {id:'SO-104', who:'D', due:15},
+];
+const MODES = {                       // each：单票价，all：整批打包价
+  stay:  {name:'原路线', day:12, each:0,    all:0},
+  detour:{name:'绕行',   day:10, each:3000, all:8000},
+  rush:  {name:'加急',   day:8,  each:5000, all:15000},
+};
+const STEPS = [                       // 本月各步骤平均用时（小时）
+  ['物流等订单部确认交期', 9], ['等承运商报价', 6], ['供应链定方案', 3], ['通知客户', 1],
+];
+const CARRIER = [['华东工厂', 2], ['华南工厂', 2], ['法国工厂', 1]];
+const QUIET = ['华南工厂', '华北工厂', '华中工厂', '西南工厂'];
+
+/* ---------- 计算 ---------- */
+const start = () => ({view:'log', log:false, ord:false, flex:{}, pick:'best', done:false, fresh:''});
+let s = start();
+const yuan = n => n.toLocaleString('zh-CN') + ' 元';
+const limit = o => s.flex[o.who] ? Math.max(o.due, MODES.stay.day) : o.due;
+const late = modes => ORDERS.map((o, i) => ({who:o.who, days:Math.max(0, MODES[modes[i]].day - limit(o))})).filter(x => x.days);
+const lateText = l => l.length ? l.map(x => `${x.who} 晚 ${x.days} 天`).join('，') : '都能按时';
+
+function plans() {
+  const whole = k => ({modes:ORDERS.map(() => k), cost:MODES[k].all});
+  const list = {stay:whole('stay'), detour:whole('detour'), rush:whole('rush')};
+  // 逐票试所有组合，找出不迟到且最便宜的
+  let best = null;
+  const keys = Object.keys(MODES);
+  for (let n = 0; n < keys.length ** ORDERS.length; n++) {
+    const modes = ORDERS.map((_, i) => keys[Math.floor(n / keys.length ** i) % keys.length]);
+    const cost = modes.reduce((t, k) => t + MODES[k].each, 0);
+    if (!late(modes).length && (!best || cost < best.cost)) best = {modes, cost};
+  }
+  for (const k of keys) if (!late(list[k].modes).length && list[k].cost <= best.cost) best = {...list[k], same:k};
+  return {...list, best};
+}
+const label = {stay:'不动', detour:'全部绕行', rush:'全部加急'};
+const planName = (k, p) => k !== 'best' ? label[k] : p.best.same ? label[p.best.same] : '拆开运';
+function split(modes) {
+  return ['rush', 'detour', 'stay'].map(k => {
+    const who = ORDERS.filter((_, i) => modes[i] === k).map(o => o.who).join('、');
+    return who && `${who} ${k === 'stay' ? '不动' : MODES[k].name}`;
+  }).filter(Boolean).join('，');
+}
+const waiting = () => [!s.log && '物流', !s.ord && '订单部'].filter(Boolean);
+
+/* ---------- 各部门 ---------- */
+const views = {
+  log: () => `
+    <h2>物流：货能怎么运，要多少钱</h2>
+    <div class="two">
+      <div><h3>承运商邮件</h3><div class="mail">
+        <p>受天气影响，RT-0182 班次延后，<mark data-k="stay">预计 1 月 12 日送达</mark>。货还在发货仓，可以改订。</p>
+        <p><mark data-k="detour">绕行：1 月 10 日到，单票 3,000 元，四票打包 8,000 元。</mark></p>
+        <p><mark data-k="rush">加急：1 月 8 日到，单票 5,000 元，四票打包 15,000 元。</mark></p>
+        <p><mark data-k="split">四票可以分开走，今天 17:00 前确认。</mark></p>
+      </div></div>
+      <div class="facts"><h3>AI 整理好的，点一下看原文</h3>
+        <button data-src="stay"><span>原路线</span><b>12 日到，不加钱</b></button>
+        <button data-src="detour"><span>绕行</span><b>10 日到，单票 3,000 元</b></button>
+        <button data-src="rush"><span>加急</span><b>8 日到，单票 5,000 元</b></button>
+        <button data-src="split"><span>能不能拆开</span><b>可以</b></button>
+      </div>
+    </div>
+    <p>物流不清楚的是：哪个客户能等，哪个不能等。</p>
+    ${s.log ? next('log') : '<button class="go" id="send-log">核对无误，提交</button>'}`,
+
+  ord: () => `
+    <h2>订单部：哪个客户能等，哪个不能等</h2>
+    <div class="two">
+      <div><h3>客户 A 的邮件</h3><div class="mail" lang="en">
+        <p>Please make sure SO-101 <mark data-k="date">arrives on or before January 8</mark>. The parts are <mark data-k="why">needed for our new line start-up</mark>.</p>
+      </div></div>
+      <div class="facts"><h3>AI 整理好的，点一下看原文</h3>
+        <button data-src="date"><span>最晚收货</span><b>1 月 8 日</b></button>
+        <button data-src="why"><span>原因</span><b>新产线启动要用</b></button>
+      </div>
+    </div>
+    <table><thead><tr><th>客户</th><th>答应的日期</th><th>按现在的路线</th><th>问过客户，能等吗</th></tr></thead><tbody>
+      ${ORDERS.map(o => { const d = Math.max(0, MODES.stay.day - o.due); return `<tr>
+        <td><b>${o.who}</b> <span class="mute small">${o.id}</span></td><td>${o.due} 日</td>
+        <td class="${d ? 'red' : 'mute'}">${d ? `晚 ${d} 天` : '不晚'}</td>
+        <td>${d ? `<span class="seg"><button id="no-${o.who}" data-flex="${o.who}" aria-pressed="${!s.flex[o.who]}">不能等</button><button id="yes-${o.who}" data-flex="${o.who}" data-yes="1" aria-pressed="${!!s.flex[o.who]}">可以等到 12 日</button></span>` : '<span class="mute">不用问</span>'}</td></tr>`; }).join('')}
+    </tbody></table>
+    <p>订单部不清楚的是：货能不能拆开运，各要多少钱。</p>
+    ${s.ord ? next('ord') : '<button class="go" id="send-ord">核对无误，提交</button>'}`,
+
+  sup: () => {
+    const w = waiting();
+    if (w.length) return `<h2>供应链：定方案</h2>
+      <p>还差${w.join('和')}的信息，先不给建议。</p>
+      <div>${!s.log ? '<button class="go" data-go="log">去物流</button> ' : ''}${!s.ord ? '<button class="go" data-go="ord">去订单部</button>' : ''}</div>`;
+    const p = plans(), save = p.rush.cost - p.best.cost, keys = ['stay', 'detour', 'rush'].filter(k => k !== p.best.same).concat('best');
+    return `<h2>供应链：定方案</h2>
+    <div class="ai"><h3>AI 把两边的信息放在一起看</h3>
+      <ul><li>只看运费：全部绕行 ${yuan(p.detour.cost)}，${lateText(late(p.detour.modes))}。</li>
+      <li>只看交期：全部加急 ${yuan(p.rush.cost)}，但不是每票都这么急。</li></ul>
+      <p class="best">建议${planName('best', p)}${p.best.same ? '' : '：' + split(p.best.modes)}。多花 ${yuan(p.best.cost)}，都能按时到${save > 0 ? `，比全部加急省 ${yuan(save)}` : ''}。</p>
+    </div>
+    <table class="plan"><thead><tr><th></th><th>方案</th><th class="num">多花</th><th style="padding-left:20px">谁会晚</th></tr></thead><tbody>
+      ${keys.map(k => { const l = late(p[k].modes); return `<tr class="${k === 'best' ? 'rec' : ''}">
+        <td><input type="radio" name="plan" id="p-${k}" value="${k}" ${s.pick === k ? 'checked' : ''}></td>
+        <td><label for="p-${k}">${planName(k, p)} ${k === 'best' ? '<span class="tag">建议</span>' : ''}</label></td>
+        <td class="num">${yuan(p[k].cost)}</td><td class="${l.length ? 'red' : 'ok'}" style="padding-left:20px">${lateText(l)}</td></tr>`; }).join('')}
+    </tbody></table>
+    ${s.done ? '<p class="ok"><b>已经定了。</b>物流去改订舱，订单部去通知客户。</p><button class="go" data-go="boss">看管理者视角</button>' : '<button class="go" id="decide">就按这个办</button>'}`;
+  },
+
+  boss: () => {
+    const p = plans(), c = p[s.pick], l = late(c.modes), w = waiting(), max = STEPS[0][1];
+    const total = CARRIER.reduce((t, x) => t + x[1], 0);
+    const state = s.done ? (l.length ? `方案已定，${lateText(l)}` : '方案已定，预计都能按时到') : w.length ? `处理中，等${w.join('和')}确认` : '处理中，等供应链定方案';
+    return `<div class="boss">
+      <section class="now ${s.done && !l.length ? 'done' : ''}"><div><span>华东工厂，四票货延误</span><strong>${state}</strong></div>
+        <div>${s.done ? `多花运费<div class="big">${yuan(c.cost)}</div>` : '工厂在处理，暂时不用您管'}</div></section>
+      <div class="two">
+        <section class="card"><h2>事情一般卡在哪一步</h2><p class="mute">这个月处理一次延误，各步骤平均用时</p>
+          ${STEPS.map(([n, h], i) => `<div class="bar ${i ? '' : 'top'}"><div><span>${n}</span><b>${h} 小时</b></div><i style="width:${h / max * 100}%"></i></div>`).join('')}
+        </section>
+        <section class="card"><h2>同一家承运商，三家工厂晚了 ${total} 次</h2><p class="mute">单看一家工厂，看不出这个问题</p>
+          ${CARRIER.map(([n, k]) => `<div class="dots"><span>${n}</span><span aria-label="${k} 次">${'<i></i>'.repeat(k)}${k} 次</span></div>`).join('')}
+        </section>
+      </div>
+      <section class="card"><h2>各家工厂现在的情况</h2>
+        <table><tbody>
+          <tr><td><b>华东工厂</b></td><td>四票货延误</td><td class="${s.done && !l.length ? 'ok' : 'red'}">${s.done ? '方案已定' : '处理中'}</td></tr>
+          <tr><td><b>法国工厂</b></td><td>一批货晚到 3 天<details><summary>看法语原文</summary><span lang="fr">En raison des intempéries, l’arrivée du lot est reportée de trois jours.</span></details></td><td class="red">处理中</td></tr>
+          ${QUIET.map(n => `<tr><td><b>${n}</b></td><td class="mute">没有待处理的延误</td><td class="mute">正常</td></tr>`).join('')}
+        </tbody></table>
+      </section></div>`;
+  },
+};
+const next = k => {
+  const other = k === 'log' ? 'ord' : 'log', ready = s.log && s.ord;
+  return `<p class="ok"><b>已提交。</b></p><button class="go" data-go="${ready ? 'sup' : other}">${ready ? '去供应链' : k === 'log' ? '去订单部' : '去物流'}</button>`;
+};
+
+/* ---------- 共享事件单 ---------- */
+function sheet() {
+  const p = plans(), item = (k, t, on, body, wait) => `<li class="${s.fresh === k ? 'new' : ''}"><h3>${t}<span class="${on ? 'ok' : 'mute'}">${on ? '已确认' : '待补充'}</span></h3><p class="${on ? '' : 'wait'}">${on ? body : wait}</p></li>`;
+  const firm = ORDERS.filter(o => o.due < MODES.stay.day && !s.flex[o.who]).map(o => `${o.who} 最晚 ${o.due} 日`);
+  const soft = ORDERS.filter(o => o.due >= MODES.stay.day || s.flex[o.who]).map(o => o.who);
+  return `<aside class="sheet"><h2>共享事件单</h2><p class="mute small">大家看的是同一张</p><ol>
+    ${item('why', '出了什么事', true, '四票货从 7 日延到 12 日，货还没发出。')}
+    ${item('log', '物流', s.log, '绕行 10 日到，加急 8 日到，四票可以拆开运。', '怎么运、多少钱')}
+    ${item('ord', '订单部', s.ord, `${firm.length ? firm.join('，') + '；' : ''}${soft.join('、')} 不受影响。`, '哪个客户不能等')}
+    ${item('sup', '供应链', s.done, `${planName(s.pick, p)}，多花 ${yuan(p[s.pick].cost)}，${lateText(late(p[s.pick].modes))}。`, '最后怎么定')}
+  </ol></aside>`;
+}
+
+/* ---------- 画页面 ---------- */
+const $ = id => document.getElementById(id);
+const TABS = [['log', '物流'], ['ord', '订单部'], ['sup', '供应链'], ['boss', '管理者']];
+function draw() {
+  const focus = document.activeElement?.id;
+  const st = {log:s.log ? '已提交' : '待确认', ord:s.ord ? '已提交' : '待确认', sup:s.done ? '已决定' : waiting().length ? '等信息' : '待决定', boss:'看全局'};
+  $('tabs').innerHTML = TABS.map(([k, n]) => `<button id="tab-${k}" data-go="${k}" aria-current="${s.view === k}"><b>${n}</b><span>${st[k]}</span></button>`).join('');
+  $('main').innerHTML = s.view === 'boss' ? views.boss() : `<div class="desk"><section class="work">${views[s.view]()}</section>${sheet()}</div>`;
+  s.fresh = '';
+  if (focus) $(focus)?.focus({preventScroll:true});
+}
+const go = v => { s.view = v; draw(); scrollTo({top:0}); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'reset') { s = start(); go('log'); }
+  else if (b.dataset.go) go(b.dataset.go);
+  else if (b.id === 'send-log') { s.log = true; s.fresh = 'log'; draw(); }
+  else if (b.id === 'send-ord') { s.ord = true; s.fresh = 'ord'; draw(); }
+  else if (b.id === 'decide') { s.done = true; s.fresh = 'sup'; draw(); }
+  else if (b.dataset.flex) {          // 客户的答复变了，方案要重新定
+    s.flex[b.dataset.flex] = !!b.dataset.yes; s.done = false; s.pick = 'best'; s.fresh = s.ord ? 'ord' : ''; draw();
+  }
+  else if (b.dataset.src) {
+    document.querySelectorAll('[data-src]').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('mark').forEach(m => m.classList.toggle('on', m.dataset.k === b.dataset.src));
+  }
+});
+document.addEventListener('change', e => { if (e.target.name === 'plan') { s.pick = e.target.value; s.done = false; draw(); } });
+document.addEventListener('keydown', e => {   // 按 1–4 切换视角
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = TABS[e.key - 1]; if (t) go(t[0]);
+});
+draw();
+}
+</script>
+</body>
+</html>
